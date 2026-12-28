@@ -16,6 +16,10 @@ QS CODE is a Saudi platform that competes on method: a complete inspection that 
 - [1. Who we serve](#section-1)
 - [2. When to use it](#section-2)
 - [3. How we inspect](#section-3)
+- [3.1 The journey of a scan, step by step](#section-3-1)
+- [3.2 How we read code](#section-3-2)
+- [3.3 How we set severity](#section-3-3)
+- [3.4 How we reduce wrong findings](#section-3-4)
 - [4. The full guide: 35 checks](#section-4)
 - [4.1 Behind the scenes: 11 checks](#section-4-1)
 - [4.2 Routes: 5 checks](#section-4-2)
@@ -86,6 +90,67 @@ Each layer gives the others their meaning, so we bring them together in one repo
 - A passing test is reassuring. When it was switched off or forced to pass, we tell you.
 
 When the evidence is complete, we say so: this is a danger. When part of it cannot be seen in the code, we give you one specific question. You answer it once, and your answer stays with the report.
+
+<a id="section-3-1"></a>
+
+## 3.1 The journey of a scan, step by step
+
+From the moment you connect to the last line of the report, your project goes through eight stages. Each stage has a clear job and a benefit to you.
+
+| Stage | What happens | What it means to you |
+|---|---|---|
+| 1. Permission | You choose the repository, and we take read-only permission. | We cannot change a single line, and you withdraw the permission whenever you like. |
+| 2. Isolation | A new machine is prepared for this scan alone, and we make sure it is isolated before any file reaches it. | Your project never meets another client's project. |
+| 3. Closing | The code reaches the machine, which is then closed to the internet before the scan starts. | The scan reads your code, and there is no way for it to leave to the internet. |
+| 4. Understanding | We recognise the project's languages, frameworks, routes and libraries, and what is working code and what is a test or an example. | We judge your project as it is, not by one mould for everyone. |
+| 5. Inspection | The checks work side by side, each in its own field. If one breaks, the others go on. | You see the scan's progress, and one part never loses you the whole. |
+| 6. Connection | We put the results next to each other: which one confirms another, and which ones describe the same problem? | Fewer findings, with a clearer meaning. |
+| 7. Judgement | We set each finding's severity, and separate a visible danger from a question that needs your answer. | You know where to start and what can wait. |
+| 8. Delivery | The report reaches your dashboard, compared with the scan before it. Then the machine and all it holds are destroyed. | The results stay with you, and your project does not stay with us. |
+
+A live website's scan has a shorter journey: first we make sure the website is yours, then we read it from the outside as a visitor sees it, with no attack and no form sent.
+
+<a id="section-3-2"></a>
+
+## 3.2 How we read code
+
+Code is not understood from one word. The same line can be dangerous in one place and sound in another. So we read with four looks:
+
+- **A look at the line:** does it hold a pattern known to be dangerous, such as old encryption or a written secret?
+- **A look at the journey:** where did the value come from, where does it end, and did it pass something that protects it on the way?
+- **A look at the meaning:** what is this part for? A payment page, a sign-in or an admin panel? Each has its own mistakes.
+- **A look around it:** libraries, server settings, deployment and tests. The problem may be outside the code altogether.
+
+**An example of the difference.** A query reads an order number from the link. The first look sees an ordinary query. The second sees that the number came from the visitor. The third asks: did the code make sure this order belongs to that person? Here appears the problem that the line alone does not show.
+
+<a id="section-3-3"></a>
+
+## 3.3 How we set severity
+
+Severity is not an opinion. We ask how easy the problem is to exploit, how large the harm is and how strong the evidence is, then give the finding its level. For published library vulnerabilities we rely on their published global rating (CVSS).
+
+| Level | What it means | When to fix it |
+|---|---|---|
+| Critical | An open door: exploited directly, and it reaches your data or your server. | Before anything else. |
+| High | Easy to exploit, with great harm. | As soon as possible. |
+| Medium | Needs another condition with it, or its harm is limited. | In the coming work. |
+| Low | Its impact is small. | With maintenance work. |
+| For information | A piece of information, or a question not proven to be a vulnerability. | When you review the question. |
+
+<a id="section-3-4"></a>
+
+## 3.4 How we reduce wrong findings
+
+A report full of alarms that mean nothing is ignored, and the real danger is ignored with it. So we work by these principles:
+
+- **One problem is not repeated:** when two checks describe the same problem in the same place, we keep the more precise description.
+- **Evidence before judgement:** what lacks enough evidence is put as a question, not declared a danger.
+- **Place has a meaning:** we do not hold a trial page inside the tests to account as if your customers opened it. We still search there for secrets and malicious code.
+- **Nothing is hidden in silence:** a finding on a file built by a tool stays, with a note that the fix belongs in its source.
+- **Your answer is respected:** when you answer a finding and it closes, we do not ask you again while the code in its place stays as it was.
+- **We say what we did not see:** a check that did not run appears in the report by name, and we never write "healthy" about something we did not look at.
+
+Even so, we may be wrong about a finding. That is why each one carries its reason and its place, so you can verify it yourself.
 
 <a id="section-4"></a>
 
