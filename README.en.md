@@ -2,6 +2,8 @@
 
 [العربية](README.md) | Original on the website: [qscode.ink/en/fact-sheet](https://qscode.ink/en/fact-sheet) | Last updated: 28 December 2026
 
+**We built QS CODE to be the strongest platform in the world for scanning code, auditing it and finding vulnerabilities.**
+
 QS CODE is a Saudi platform that competes on method: a complete inspection that does not stop at the code, but goes through your project layer by layer: code, libraries, secrets, sign-in, data, servers and the live website. Then it puts one report in front of you: the problem, where it is, what it can cost, and how to fix it.
 
 - **35 checks** in 7 parts, working together on one project.
@@ -480,6 +482,8 @@ Each requirement has its meaning in one sentence, its evidence from your code or
 
 ## 7. Why QS CODE
 
+Our goal is for QS CODE to be the strongest platform in the world for scanning, auditing and finding vulnerabilities. This is what we build it on:
+
 - **We inspect the whole project:** 35 checks across 7 parts, in one dashboard.
 - **We trace, not only search:** we follow input between lines and files to the point of danger.
 - **We understand business logic:** price, payment, balance and who owns a record. Mistakes that never look like a fault, because the code works.
@@ -542,7 +546,7 @@ Or top up with an amount you choose, from SAR 10, at 60 minutes for every SAR 10
 ## 9. Frequently asked questions
 
 **What is QS CODE?**
-A Saudi platform for scanning and auditing code and websites. It runs 35 checks on your project and gives you one report with the problem, its place, its impact and its fix.
+A Saudi platform for scanning and auditing code and websites, built to be the strongest in the world at finding vulnerabilities. It runs 35 checks on your project and gives you one report with the problem, its place, its impact and its fix.
 
 **Is QS CODE the same as a QR code?**
 No. A QR code is a square symbol read by a camera. QS CODE is a platform that scans code and websites, at qscode.ink.
